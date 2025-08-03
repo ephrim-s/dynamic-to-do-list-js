@@ -5,59 +5,56 @@ document.addEventListener('DOMContentLoaded', function () {
     const taskInput = document.getElementById('task-input');
     const taskList = document.getElementById('task-list');
 
-    // Load tasks from localStorage when page loads
+    // Load tasks from localStorage on page load
     loadTasks();
 
     // Function to add a new task
     function addTask() {
-        const taskText = taskInput.value.trim(); // Get and trim input
+        const taskText = taskInput.value.trim(); // Trim input value
 
         if (taskText === '') {
             alert('Please enter a task.');
             return;
         }
 
-        // Create a new list item
+        // Create new <li> element and set its content
         const li = document.createElement('li');
         li.textContent = taskText;
 
-        // Create a remove button
+        // Create remove button
         const removeBtn = document.createElement('button');
         removeBtn.textContent = 'Remove';
-        removeBtn.className = 'remove-btn';
+        removeBtn.classList.add('remove-btn'); // ✅ Use classList.add
 
-        // Add click event to remove the task
+        // Onclick event to remove the task
         removeBtn.onclick = function () {
             taskList.removeChild(li);
-            saveTasks(); // Update localStorage after removal
+            saveTasks(); // Update localStorage
         };
 
-        // Append button to list item, then item to list
+        // Append the remove button and add <li> to the list
         li.appendChild(removeBtn);
         taskList.appendChild(li);
 
         // Clear input field
         taskInput.value = '';
 
-        // Save updated task list
+        // Save tasks
         saveTasks();
     }
 
-    // Event listener for Add Task button
+    // Add event listeners
     addButton.addEventListener('click', addTask);
-
-    // Event listener for Enter key press
     taskInput.addEventListener('keypress', function (event) {
         if (event.key === 'Enter') {
             addTask();
         }
     });
 
-    // Save tasks to localStorage
+    // Save current task list to localStorage
     function saveTasks() {
         const tasks = [];
         taskList.querySelectorAll('li').forEach(li => {
-            // Extract the text only (remove button text)
             const text = li.firstChild.textContent.trim();
             if (text) tasks.push(text);
         });
@@ -74,7 +71,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
             const removeBtn = document.createElement('button');
             removeBtn.textContent = 'Remove';
-            removeBtn.className = 'remove-btn';
+            removeBtn.classList.add('remove-btn'); // ✅ Use classList.add
 
             removeBtn.onclick = function () {
                 taskList.removeChild(li);
